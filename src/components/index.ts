@@ -1,4 +1,3 @@
-export * from "./About";
 export * from "./AllProjects";
 export * from "./ContactInfo";
 export * from "./NavBar";

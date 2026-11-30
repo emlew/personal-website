@@ -52,6 +52,22 @@ export const MuiButton: Components<Theme>["MuiButton"] = {
       }),
     },
     {
+      // Secondary action: forest-green outline.
+      props: { variant: "outlined" },
+      style: ({ theme }) => ({
+        color: theme.palette.primary[800],
+        backgroundColor: "transparent",
+        border: `${theme.palette.primary[800]} solid 2px`,
+        "&:hover": {
+          backgroundColor: theme.palette.primary[100],
+          border: `${theme.palette.primary[800]} solid 2px`,
+        },
+        "&:active": {
+          backgroundColor: theme.palette.primary[200],
+        },
+      }),
+    },
+    {
       props: { variant: "text" },
       style: ({ theme }) => ({
         color: theme.palette.primary[700],

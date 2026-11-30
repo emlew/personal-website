@@ -1,6 +1,7 @@
 import { Link } from "@mui/material";
 import {
   StyledButton,
+  StyledButtonLabel,
   StyledImage,
   StyledImgWrapper,
   StyledLinks,
@@ -8,22 +9,17 @@ import {
   StyledNameAndLogo,
   StyledNavBar,
 } from "./NavBar.styles";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { Link as RouterLink } from "react-router-dom";
 import bike from "@/assets/bike.svg";
 import { Envelope } from "@phosphor-icons/react";
+import { CONTACT_MAILTO } from "@/constants/links";
 
 export const NavBar: React.FC = () => {
-  const navigate = useNavigate();
-
   return (
-    <StyledNavBar>
-      <StyledNameAndLogo
-        onClick={() => {
-          navigate("/");
-        }}
-      >
+    <StyledNavBar component="nav">
+      <StyledNameAndLogo to="/" aria-label="Emily Lewis, home">
         <StyledImgWrapper>
-          <StyledImage style={{ height: "24px" }} src={bike} />
+          <StyledImage src={bike} alt="" />
         </StyledImgWrapper>
         <StyledName>Emily Lewis</StyledName>
       </StyledNameAndLogo>
@@ -36,14 +32,11 @@ export const NavBar: React.FC = () => {
         </Link>
         <StyledButton
           variant="contained"
-          onClick={() =>
-            window.open(
-              "mailto:emilymlewis0@gmail.com?subject=From%20Your%20Website"
-            )
-          }
+          href={CONTACT_MAILTO}
+          aria-label="Let's Talk"
         >
-          <Envelope />
-          Let's Talk
+          <Envelope size={20} />
+          <StyledButtonLabel>Let's Talk</StyledButtonLabel>
         </StyledButton>
       </StyledLinks>
     </StyledNavBar>

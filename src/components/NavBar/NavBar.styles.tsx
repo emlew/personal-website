@@ -1,28 +1,41 @@
 import { gradients, theme } from "@/styles";
 import styled from "@emotion/styled";
 import { Box, Button, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 
 export const StyledNavBar = styled(Box)({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "space-between",
-  width: "100vw",
+  gap: "16px",
+  width: "100%",
   height: "72px",
   background: gradients.forest,
   color: theme.palette.common.white,
   padding: "0px 80px",
+  [theme.breakpoints.down("md")]: {
+    padding: "0px 24px",
+  },
+  [theme.breakpoints.down("sm")]: {
+    padding: "0px 16px",
+  },
 });
 
 export const StyledImage = styled("img")({
-  height: "48px",
+  height: "24px",
 });
 
-export const StyledNameAndLogo = styled(Box)({
+export const StyledNameAndLogo = styled(RouterLink)({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
   gap: "8px",
+  color: "inherit",
+  textDecoration: "none",
+  "&:hover p, &:focus-visible p": {
+    textDecoration: "underline",
+  },
 });
 
 export const StyledImgWrapper = styled(Box)({
@@ -34,12 +47,10 @@ export const StyledImgWrapper = styled(Box)({
 });
 
 export const StyledName = styled(Typography)({
-  borderRadius: 24,
   letterSpacing: 0.2,
   fontWeight: 600,
   margin: 0,
   whiteSpace: "nowrap",
-  boxShadow: "none",
 });
 
 export const StyledLinks = styled(Box)({
@@ -47,8 +58,26 @@ export const StyledLinks = styled(Box)({
   flexDirection: "row",
   gap: "40px",
   alignItems: "center",
+  [theme.breakpoints.down("md")]: {
+    gap: "24px",
+  },
+  [theme.breakpoints.down("sm")]: {
+    gap: "16px",
+  },
 });
 
+/** Collapses to an icon-only circle on small screens. */
 export const StyledButton = styled(Button)({
   gap: "8px",
+  [theme.breakpoints.down("sm")]: {
+    minWidth: 48,
+    width: 48,
+    padding: 0,
+  },
+});
+
+export const StyledButtonLabel = styled("span")({
+  [theme.breakpoints.down("sm")]: {
+    display: "none",
+  },
 });
