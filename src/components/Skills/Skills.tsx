@@ -1,15 +1,17 @@
-import { Typography, Card } from "@mui/material";
-import { StyledSkills, StyledWrapper } from "./Skills.styles";
+import { Typography } from "@mui/material";
+import { StyledChip, StyledSkills, StyledWrapper } from "./Skills.styles";
 
 const skills = ["React", "TypeScript", "Figma", "Vue", "R", "Node.js"];
 
 export const Skills: React.FC = () => {
   return (
-    <StyledWrapper>
-      <Typography variant="h4">Skills</Typography>
+    <StyledWrapper component="section">
+      <Typography variant="h5" component="h2">
+        Skills
+      </Typography>
       <StyledSkills>
         {skills.map((skill) => (
-          <Card variant="outlined">{skill}</Card>
+          <StyledChip key={skill} label={skill} />
         ))}
       </StyledSkills>
     </StyledWrapper>

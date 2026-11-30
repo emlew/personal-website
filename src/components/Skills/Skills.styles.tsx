@@ -1,29 +1,34 @@
 import { theme } from "@/styles";
 import styled from "@emotion/styled";
-import { Box } from "@mui/material";
+import { Box, Chip } from "@mui/material";
 import waves from "@/assets/waves.svg";
 
 export const StyledWrapper = styled(Box)({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  justifyContent: "center",
+  gap: "16px",
   width: "100%",
-  height: "288px",
+  padding: "40px 24px",
   color: theme.palette.common.white,
   backgroundColor: theme.palette.primary[900],
-  backgroundRepeat: "repeat-x",
   backgroundImage: `url(${waves})`,
   backgroundSize: "cover",
-  gap: "16px",
 });
 
 export const StyledSkills = styled(Box)({
   display: "flex",
   flexWrap: "wrap",
-  flexDirection: "row",
-  alignItems: "center",
   justifyContent: "center",
-  width: "80vw",
-  gap: "16px",
+  gap: "12px",
+  maxWidth: "800px",
+});
+
+export const StyledChip = styled(Chip)({
+  height: 36,
+  padding: "0 8px",
+  fontSize: 15,
+  fontWeight: 600,
+  color: theme.palette.primary[800],
+  backgroundColor: theme.palette.common.white,
 });

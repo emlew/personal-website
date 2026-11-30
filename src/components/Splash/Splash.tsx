@@ -1,5 +1,6 @@
 import picture from "@/assets/DSC_0564.JPG";
 import { CONTACT_MAILTO, CV_PATH } from "@/constants/links";
+import { ContactInfo } from "../ContactInfo";
 import { Button, Typography } from "@mui/material";
 import { DownloadSimple, Envelope } from "@phosphor-icons/react";
 import {
@@ -12,6 +13,7 @@ import {
 export const Splash: React.FC = () => {
 	return (
 		<StyledWrapper component="section">
+			<ContactInfo />
 			<StyledImage src={picture} alt="Emily Lewis" />
 			<StyledBlurb>
 				<Typography variant="h3" component="h1">
