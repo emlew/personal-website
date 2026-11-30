@@ -9,7 +9,7 @@ export const StyledWrapper = styled(Box)({
   justifyContent: "center",
   width: "100vw",
   height: "calc(100vh - 72px)",
-  color: theme.palette.secondary[700],
+  color: theme.palette.primary[800],
   fontWeight: 600,
   padding: "0px 80px",
   gap: "5vh",
@@ -25,5 +25,5 @@ export const StyledDetails = styled(Box)({
 export const StyledDivider = styled(Box)({
   width: "100%",
   height: "1px",
-  backgroundColor: theme.palette.secondary[700],
+  backgroundColor: theme.palette.primary[300],
 });

@@ -1,4 +1,4 @@
-import { theme } from "@/styles";
+import { gradients, theme } from "@/styles";
 import styled from "@emotion/styled";
 import { Box, Button, Typography } from "@mui/material";
 
@@ -9,7 +9,7 @@ export const StyledNavBar = styled(Box)({
   justifyContent: "space-between",
   width: "100vw",
   height: "72px",
-  background: `linear-gradient(${theme.palette.secondary[600]}, ${theme.palette.secondary[700]})`,
+  background: gradients.forest,
   color: theme.palette.common.white,
   padding: "0px 80px",
 });

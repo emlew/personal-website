@@ -7,10 +7,9 @@ export const StyledCard = styled(Card)({
   height: "70vh",
   padding: "15vh 16px",
   cursor: "pointer",
+  transition: "box-shadow 150ms ease-in-out",
   "&:hover": {
-    backgroundColor: theme.palette.secondary[200],
-    boxShadow: `${theme.palette.secondary[500]} 0px 0px 0px 2px`,
-    border: `${theme.palette.common.white} solid 1px`,
+    boxShadow: `${theme.palette.secondary[500]} 0px 0px 0px 3px`,
   },
 });
 
