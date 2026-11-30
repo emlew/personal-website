@@ -8,7 +8,7 @@ export const StyledWrapper = styled(Box)({
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "center",
-  width: "100vw",
+  width: "100%",
   color: theme.palette.primary[800],
   fontWeight: 600,
   padding: "10vh 80px",

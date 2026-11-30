@@ -4,6 +4,9 @@ import { Box, Button, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 export const StyledNavBar = styled(Box)({
+  position: "sticky",
+  top: 0,
+  zIndex: theme.zIndex.appBar,
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
