@@ -1,18 +1,27 @@
-import { ProjectCard } from "..";
-import { StyledTitle, StyledWrapper } from "./AllProjects.styles";
+import { Typography } from "@mui/material";
+import { ProjectCard, ProjectGrid, Section } from "@/components";
 import { useProjects } from "@/hooks";
 
 export const AllProjects: React.FC = () => {
-  const { projects } = useProjects();
+	const { projects } = useProjects();
 
-  return (
-    <StyledWrapper>
-      <StyledTitle variant="h2">My Projects.</StyledTitle>
-      {projects.map((p) => (
-        <ProjectCard key={p.title} title={p.title} icon={p.icon} link={p.link}>
-          {p.description}
-        </ProjectCard>
-      ))}
-    </StyledWrapper>
-  );
+	return (
+		<Section>
+			<Typography variant="h3" component="h1">
+				My Projects.
+			</Typography>
+			<ProjectGrid>
+				{projects.map((p) => (
+					<ProjectCard
+						key={p.title}
+						title={p.title}
+						icon={p.icon}
+						link={p.link}
+					>
+						{p.description}
+					</ProjectCard>
+				))}
+			</ProjectGrid>
+		</Section>
+	);
 };

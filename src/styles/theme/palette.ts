@@ -1,68 +1,82 @@
 import { PaletteOptions } from "@mui/material";
 
-const colors = {
-  black: "#0A0F19",
-  white: "#F4F6FB",
+/**
+ * Use shade 600 or darker behind white text to keep contrast readable.
+ */
+export const colors = {
+	black: "#1B2721",
+	white: "#F7F6F2",
+	stone: "#DAD7CD",
 
-  primary50: "#F4F6FB",
-  primary100: "#E9EDF6",
-  primary200: "#D4DCED",
-  primary300: "#BAC7E3",
-  primary400: "#A5B5DA",
-  primary500: "#8FA4D1",
-  primary600: "#5C7BBC",
-  primary700: "#3D5994",
-  primary800: "#2A3C65",
-  primary900: "#151E33",
-  primary950: "#0A0F19",
+	primary50: "#F0F2EB",
+	primary100: "#DDE3D2",
+	primary200: "#C3CDB0",
+	primary300: "#A3B18A", // sage
+	primary400: "#7E9970",
+	primary500: "#588157", // fern
+	primary600: "#4A6E4C",
+	primary700: "#3A5A40", // hunter
+	primary800: "#344E41", // forest
+	primary900: "#263A30",
 
-  secondary50: "#FFF9F5",
-  secondary100: "#FEF7F0",
-  secondary200: "#FEEBDD",
-  secondary300: "#FDE3CE",
-  secondary400: "#FDD8BA",
-  secondary500: "#FCD0AB",
-  secondary600: "#F9A058",
-  secondary700: "#F67409",
-  secondary800: "#A24C06",
-  secondary900: "#542703",
-  secondary950: "#271301",
+	secondary50: "#FCF6F3",
+	secondary100: "#F8EAE3",
+	secondary200: "#F0D2C4",
+	secondary300: "#E5B39C",
+	secondary400: "#D98F6E",
+	secondary500: "#C8704B",
+	secondary600: "#B05A37", // terracotta
+	secondary700: "#8E472B",
+	secondary800: "#6B3521",
+	secondary900: "#482416",
+};
+
+export const gradients = {
+	forest: `linear-gradient(${colors.primary700}, ${colors.primary800})`,
+	terracotta: `linear-gradient(${colors.secondary500}, ${colors.secondary600})`,
 };
 
 export const palette: PaletteOptions = {
-  common: {
-    black: colors.black,
-    white: colors.white,
-  },
-  background: { default: colors.white },
-  primary: {
-    main: colors.primary500,
-    light: colors.primary300,
-    dark: colors.primary700,
-    "900": colors.primary900,
-    "800": colors.primary800,
-    "700": colors.primary700,
-    "600": colors.primary600,
-    "500": colors.primary500,
-    "400": colors.primary400,
-    "300": colors.primary300,
-    "200": colors.primary200,
-    "100": colors.primary100,
-    "50": colors.primary50,
-  },
-  secondary: {
-    main: colors.secondary500,
-    light: colors.secondary300,
-    dark: colors.secondary700,
-    "900": colors.secondary900,
-    "800": colors.secondary800,
-    "700": colors.secondary700,
-    "600": colors.secondary600,
-    "500": colors.secondary500,
-    "400": colors.secondary400,
-    "300": colors.secondary300,
-    "200": colors.secondary200,
-    "100": colors.secondary100,
-    "50": colors.secondary50,
-  },
+	common: {
+		black: colors.black,
+		white: colors.white,
+	},
+	background: { default: colors.stone, paper: colors.white },
+	text: {
+		primary: colors.primary800,
+		secondary: colors.primary600,
+	},
+	divider: colors.primary300,
+	primary: {
+		main: colors.primary500,
+		light: colors.primary300,
+		dark: colors.primary700,
+		contrastText: colors.white,
+		"900": colors.primary900,
+		"800": colors.primary800,
+		"700": colors.primary700,
+		"600": colors.primary600,
+		"500": colors.primary500,
+		"400": colors.primary400,
+		"300": colors.primary300,
+		"200": colors.primary200,
+		"100": colors.primary100,
+		"50": colors.primary50,
+	},
+	secondary: {
+		main: colors.secondary600,
+		light: colors.secondary400,
+		dark: colors.secondary700,
+		contrastText: colors.white,
+		"900": colors.secondary900,
+		"800": colors.secondary800,
+		"700": colors.secondary700,
+		"600": colors.secondary600,
+		"500": colors.secondary500,
+		"400": colors.secondary400,
+		"300": colors.secondary300,
+		"200": colors.secondary200,
+		"100": colors.secondary100,
+		"50": colors.secondary50,
+	},
 };

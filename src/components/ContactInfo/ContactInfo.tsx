@@ -1,9 +1,8 @@
-import { StyledLogo, StyledWrapper } from "./ContactInfo.styles";
+import { StyledLink, StyledLogo, StyledWrapper } from "./ContactInfo.styles";
 import GitHub from "@/assets/github.svg";
 import LinkedIn from "@/assets/linkedin.svg";
 import Spotify from "@/assets/spotify.svg";
 import GoodReads from "@/assets/goodreads.svg";
-import { Link } from "@mui/material";
 
 type Contact = {
   image: string;
@@ -14,38 +13,38 @@ type Contact = {
 const contacts: Contact[] = [
   {
     image: GitHub,
-    alt: "Link to GitHub",
+    alt: "GitHub",
     link: "https://github.com/emlew",
   },
   {
     image: LinkedIn,
-    alt: "Link to LinkedIn",
+    alt: "LinkedIn",
     link: "https://www.linkedin.com/in/emily-lewis-390a51228/",
   },
   {
     image: Spotify,
-    alt: "Link to Spotify",
+    alt: "Spotify",
     link: "https://open.spotify.com/user/em.lewi?si=b7cd18867b654a65",
   },
   {
     image: GoodReads,
-    alt: "Link to GoodReads",
+    alt: "Goodreads",
     link: "https://www.goodreads.com/user/show/159340810-emily-lewis",
   },
 ];
 
 export const ContactInfo: React.FC = () => {
   return (
-    <StyledWrapper>
+    <StyledWrapper component="nav" aria-label="Social links">
       {contacts.map((contact) => (
-        <Link
+        <StyledLink
           key={contact.alt}
           href={contact.link}
           target="_blank"
           rel="noopener"
         >
           <StyledLogo src={contact.image} alt={contact.alt} />
-        </Link>
+        </StyledLink>
       ))}
     </StyledWrapper>
   );

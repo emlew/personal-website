@@ -1,21 +1,41 @@
 import { theme } from "@/styles";
 import styled from "@emotion/styled";
-import { Box } from "@mui/material";
+import { Box, Link } from "@mui/material";
 
+/** Vertical column beside the hero photo; a row once the hero stacks. */
 export const StyledWrapper = styled(Box)({
   display: "flex",
-  flexDirection: "row",
+  flexDirection: "column",
+  gap: "16px",
+  // Sit closer to the photo than the hero's 64px column gap.
+  marginRight: "-40px",
+  [theme.breakpoints.down("md")]: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginRight: 0,
+    order: 1,
+  },
+});
+
+export const StyledLink = styled(Link)({
+  display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  width: "100vw",
-  height: "72px",
-  color: theme.palette.secondary[700],
-  backgroundColor: theme.palette.primary[900],
-  fontWeight: 600,
-  padding: "0px 80px",
-  gap: "8vw",
+  width: 48,
+  height: 48,
+  borderRadius: "50%",
+  backgroundColor: theme.palette.primary[800],
+  transition: "background-color 150ms ease-in-out",
+  "&:hover": {
+    backgroundColor: theme.palette.secondary[600],
+  },
+  "&:focus-visible": {
+    outline: `${theme.palette.secondary[500]} solid 3px`,
+    outlineOffset: 2,
+  },
 });
 
 export const StyledLogo = styled("img")({
-  height: "44px",
+  width: 24,
+  height: 24,
 });

@@ -1,29 +1,17 @@
-import { theme } from "@/styles";
 import styled from "@emotion/styled";
 import { Box } from "@mui/material";
 
-export const StyledWrapper = styled(Box)({
+export const StyledHeader = styled(Box)({
   display: "flex",
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "100vw",
-  height: "calc(100vh - 72px)",
-  color: theme.palette.secondary[700],
-  fontWeight: 600,
-  padding: "0px 80px",
-  gap: "5vh",
-});
-
-export const StyledDetails = styled(Box)({
-  display: "flex",
-  flexDirection: "column",
-  width: "20vw",
+  flexWrap: "wrap",
+  alignItems: "flex-end",
+  justifyContent: "space-between",
   gap: "16px",
 });
 
-export const StyledDivider = styled(Box)({
-  width: "100%",
-  height: "1px",
-  backgroundColor: theme.palette.secondary[700],
+export const StyledIntro = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  gap: "8px",
+  maxWidth: "560px",
 });

@@ -1,39 +1,48 @@
 import { theme } from "@/styles";
 import styled from "@emotion/styled";
-import { Box, Card, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 
 export const StyledWrapper = styled(Box)({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "100vw",
-  height: "calc(100vh - 72px)",
-  color: theme.palette.secondary[700],
-  fontWeight: 600,
-  padding: "0px 80px",
-  gap: "5vh",
+	display: "flex",
+	flexDirection: "row",
+	alignItems: "center",
+	justifyContent: "center",
+	gap: "64px",
+	maxWidth: "1200px",
+	margin: "0 auto",
+	padding: "64px 80px",
+	color: theme.palette.primary[800],
+	[theme.breakpoints.down("md")]: {
+		flexDirection: "column",
+		gap: "32px",
+		padding: "40px 24px",
+		textAlign: "center",
+	},
 });
 
 export const StyledImage = styled("img")({
-  position: "absolute",
-  top: "60%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: "25vw",
-  flexShrink: 0,
-  borderRadius: "200px",
+	width: "clamp(220px, 30vw, 380px)",
+	aspectRatio: "3 / 4",
+	objectFit: "cover",
+	flexShrink: 0,
+	borderRadius: "200px",
+	border: `${theme.palette.primary[300]} solid 6px`,
 });
 
-export const StyledTitle = styled(Typography)({
-  position: "absolute",
-  top: "15%",
-  left: "50%",
-  transform: "translate(-50%, 0%)",
+export const StyledBlurb = styled(Box)({
+	display: "flex",
+	flexDirection: "column",
+	gap: "16px",
+	width: "100%",
+	maxWidth: "560px",
 });
 
-export const StyledQuickInfo = styled(Card)({
-  position: "absolute",
-  transform: "translate(-50%, -50%)",
-  whiteSpace: "nowrap",
+export const StyledActions = styled(Box)({
+	display: "flex",
+	flexWrap: "wrap",
+	gap: "16px",
+	marginTop: "8px",
+	[theme.breakpoints.down("md")]: {
+		justifyContent: "center",
+	},
 });
