@@ -7,7 +7,7 @@ export const AllProjects: React.FC = () => {
 
 	return (
 		<Section>
-			<Typography variant="h3" component="h1">
+			<Typography variant="h2" component="h1" color="primary.800">
 				My Projects.
 			</Typography>
 			<ProjectGrid>

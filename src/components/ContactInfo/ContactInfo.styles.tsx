@@ -1,41 +1,38 @@
 import { theme } from "@/styles";
 import styled from "@emotion/styled";
-import { Box, Link } from "@mui/material";
+import { Box } from "@mui/material";
 
-/** Vertical column beside the hero photo; a row once the hero stacks. */
+const { primary, secondary, common } = theme.palette;
+
 export const StyledWrapper = styled(Box)({
-  display: "flex",
-  flexDirection: "column",
-  gap: "16px",
-  // Sit closer to the photo than the hero's 64px column gap.
-  marginRight: "-40px",
-  [theme.breakpoints.down("md")]: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginRight: 0,
-    order: 1,
-  },
+	display: "flex",
+	flexWrap: "wrap",
+	alignItems: "center",
+	gap: "8px",
 });
 
-export const StyledLink = styled(Link)({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 48,
-  height: 48,
-  borderRadius: "50%",
-  backgroundColor: theme.palette.primary[800],
-  transition: "background-color 150ms ease-in-out",
-  "&:hover": {
-    backgroundColor: theme.palette.secondary[600],
-  },
-  "&:focus-visible": {
-    outline: `${theme.palette.secondary[500]} solid 3px`,
-    outlineOffset: 2,
-  },
+export const StyledLabel = styled("span")({
+	marginRight: "4px",
+	fontSize: 13,
+	color: primary[700],
 });
 
-export const StyledLogo = styled("img")({
-  width: 24,
-  height: 24,
+export const StyledPill = styled("a")({
+	padding: "6px 12px",
+	borderRadius: 999,
+	border: `1px solid ${primary[300]}`,
+	fontSize: 13,
+	fontWeight: 500,
+	color: primary[800],
+	textDecoration: "none",
+	transition: "background-color 150ms, color 150ms",
+	"&:hover": {
+		backgroundColor: primary[800],
+		borderColor: primary[800],
+		color: common.white,
+	},
+	"&:focus-visible": {
+		outline: `2px solid ${secondary[600]}`,
+		outlineOffset: 3,
+	},
 });
