@@ -60,12 +60,13 @@ export const Splash: React.FC = () => {
 					/>
 				</StyledSquiggle>
 				<StyledTagline>
-					A software developer from the Midwest who likes to design and build
-					great products.
+					Midwest-based software engineer who loves designing and building great
+					products.
 				</StyledTagline>
 				<StyledBody>
-					I have an interest in UI/UX and studied Computer Science and
-					Mathematics at DePauw University. Outside of code, you'll find me:
+					I'm a software engineer with a background in Computer Science and
+					Mathematics from DePauw University. I'm drawn to the details that make
+					products feel good to use. Outside of code, you'll find me:
 				</StyledBody>
 				<StyledInterests aria-label="Interests">
 					{interests.map(({ label, Icon }) => (
