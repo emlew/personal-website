@@ -10,7 +10,6 @@ declare module "@mui/material/styles" {
 		main: string;
 		dark: string;
 		contrastText: string;
-		950: string;
 		900: string;
 		800: string;
 		700: string;

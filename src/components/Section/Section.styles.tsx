@@ -6,13 +6,12 @@ import { Box } from "@mui/material";
 export const StyledSection = styled(Box)({
 	display: "flex",
 	flexDirection: "column",
-	gap: "32px",
+	gap: "24px",
 	width: "100%",
 	maxWidth: "1200px",
 	margin: "0 auto",
-	padding: "64px 80px",
+	padding: "40px 32px",
 	[theme.breakpoints.down("md")]: {
-		gap: "24px",
-		padding: "40px 24px",
+		padding: "32px 20px",
 	},
 });

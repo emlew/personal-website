@@ -4,83 +4,92 @@ import { Box, Button, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 export const StyledNavBar = styled(Box)({
-  position: "sticky",
-  top: 0,
-  zIndex: theme.zIndex.appBar,
-  display: "flex",
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "16px",
-  width: "100%",
-  height: "72px",
-  background: gradients.forest,
-  color: theme.palette.common.white,
-  padding: "0px 80px",
-  [theme.breakpoints.down("md")]: {
-    padding: "0px 24px",
-  },
-  [theme.breakpoints.down("sm")]: {
-    padding: "0px 16px",
-  },
+	position: "sticky",
+	top: 0,
+	zIndex: theme.zIndex.appBar,
+	width: "100%",
+	background: gradients.forest,
+	color: theme.palette.common.white,
 });
 
-export const StyledImage = styled("img")({
-  height: "24px",
+export const StyledInner = styled(Box)({
+	display: "flex",
+	flexWrap: "wrap",
+	alignItems: "center",
+	justifyContent: "space-between",
+	columnGap: "24px",
+	rowGap: "8px",
+	maxWidth: "1200px",
+	margin: "0 auto",
+	padding: "18px 32px",
+	[theme.breakpoints.down("md")]: {
+		padding: "14px 20px",
+	},
 });
 
 export const StyledNameAndLogo = styled(RouterLink)({
-  display: "flex",
-  flexDirection: "row",
-  alignItems: "center",
-  gap: "8px",
-  color: "inherit",
-  textDecoration: "none",
-  "&:hover p, &:focus-visible p": {
-    textDecoration: "underline",
-  },
+	display: "flex",
+	alignItems: "center",
+	gap: "12px",
+	color: "inherit",
+	textDecoration: "none",
+	"&:hover p": {
+		textDecoration: "underline",
+	},
+	"&:focus-visible": {
+		outline: `${theme.palette.secondary[600]} solid 2px`,
+		outlineOffset: 3,
+		borderRadius: 999,
+	},
 });
 
 export const StyledImgWrapper = styled(Box)({
-  borderRadius: 24,
-  border: `${theme.palette.common.white} solid 2px`,
-  backgroundColor: theme.palette.common.white,
-  padding: "10px",
-  height: 48,
+	display: "flex",
+	alignItems: "center",
+	justifyContent: "center",
+	width: 44,
+	height: 44,
+	borderRadius: "50%",
+	backgroundColor: theme.palette.common.white,
+});
+
+export const StyledImage = styled("img")({
+	height: "22px",
 });
 
 export const StyledName = styled(Typography)({
-  letterSpacing: 0.2,
-  fontWeight: 600,
-  margin: 0,
-  whiteSpace: "nowrap",
+	fontFamily: theme.typography.h1.fontFamily,
+	fontSize: 22,
+	fontWeight: 600,
+	whiteSpace: "nowrap",
 });
 
 export const StyledLinks = styled(Box)({
-  display: "flex",
-  flexDirection: "row",
-  gap: "40px",
-  alignItems: "center",
-  [theme.breakpoints.down("md")]: {
-    gap: "24px",
-  },
-  [theme.breakpoints.down("sm")]: {
-    gap: "16px",
-  },
+	display: "flex",
+	alignItems: "center",
+	gap: "28px",
+	fontSize: 16,
+	// Text links only; the button below has its own border.
+	"& a:not(.MuiButton-root)": {
+		paddingBottom: 2,
+		borderBottom: "2px solid transparent",
+	},
+	"& a.active": {
+		borderBottomColor: theme.palette.secondary[600],
+	},
 });
 
 /** Collapses to an icon-only circle on small screens. */
 export const StyledButton = styled(Button)({
-  gap: "8px",
-  [theme.breakpoints.down("sm")]: {
-    minWidth: 48,
-    width: 48,
-    padding: 0,
-  },
+	[theme.breakpoints.down("sm")]: {
+		minWidth: 48,
+		width: 48,
+		padding: 0,
+	},
 });
 
 export const StyledButtonLabel = styled("span")({
-  [theme.breakpoints.down("sm")]: {
-    display: "none",
-  },
+	[theme.breakpoints.down("sm")]: {
+		display: "none",
+	},
 });
