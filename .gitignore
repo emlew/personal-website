@@ -25,3 +25,6 @@ dist-ssr
 
 # Cloudflare Wrangler local state
 .wrangler
+
+# Worker secrets for local dev (see .dev.vars.example)
+.dev.vars

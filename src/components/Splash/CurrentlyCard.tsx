@@ -1,4 +1,4 @@
-import { useCurrentlyReading } from "@/hooks";
+import { useCurrentlyListening, useCurrentlyReading } from "@/hooks";
 import { Link, Skeleton } from "@mui/material";
 import { BookOpen, MusicNotes } from "@phosphor-icons/react";
 import {
@@ -6,58 +6,87 @@ import {
 	StyledCurrentlyLabel,
 	StyledCurrentlyRow,
 } from "./Splash.styles";
-import { CURRENTLY } from "@/constants/currently";
+import { CONTACTS } from "@/constants/links";
 
-/** The "Reading" line: live from Goodreads, with a static fallback. */
+const LoadingTitle: React.FC<{ label: string }> = ({ label }) => (
+	<Skeleton
+		variant="text"
+		width={140}
+		sx={{ display: "inline-block", verticalAlign: "middle" }}
+		aria-label={label}
+	/>
+);
+
+const TitleLink: React.FC<{ href: string; title: string; by?: string }> = ({
+	href,
+	title,
+	by,
+}) => (
+	<Link
+		href={href}
+		target="_blank"
+		rel="noreferrer"
+		title={by ? `${title} by ${by}` : title}
+	>
+		<strong>{title}</strong>
+	</Link>
+);
+
 const Reading: React.FC = () => {
 	const reading = useCurrentlyReading();
-	switch (reading.status) {
-		case "loading":
-			return (
-				<span>
-					Reading{" "}
-					<Skeleton
-						variant="text"
-						width={140}
-						sx={{ display: "inline-block", verticalAlign: "middle" }}
-						aria-label="Loading current book"
-					/>
-				</span>
-			);
-		case "reading":
-			return (
-				<span>
-					Reading{" "}
-					<Link
-						href={reading.book.url}
-						target="_blank"
-						rel="noreferrer"
-						title={
-							reading.book.author
-								? `${reading.book.title} by ${reading.book.author}`
-								: reading.book.title
-						}
-					>
-						<strong>{reading.book.title}</strong>
-					</Link>
-				</span>
-			);
-		case "between-books":
-			return (
-				<span>
-					<strong>Between books</strong>
-				</span>
-			);
-		case "error":
-			return (
-				<span>
-					Reading <strong>Between books</strong>
-				</span>
-			);
+	const goodreadsLink =
+		CONTACTS.find((c) => c.label === "Goodreads")?.link ?? "";
+
+	if (reading.status === "loading") {
+		return (
+			<span>
+				Reading <LoadingTitle label="Loading current book" />
+			</span>
+		);
 	}
+	if (reading.status === "ready" && reading.data) {
+		const { url, title, author } = reading.data;
+		return (
+			<span>
+				Reading <TitleLink href={url} title={title} by={author} />
+			</span>
+		);
+	}
+	// Empty shelf, or the request failed.
+	return (
+		<span>
+			<TitleLink href={goodreadsLink} title="Between books" />
+		</span>
+	);
 };
 
-/** Small card overlapping the hero photo: what Emily is reading / playing. */
+const Listening: React.FC = () => {
+	const listening = useCurrentlyListening();
+	const spotifyLink = CONTACTS.find((c) => c.label === "Spotify")?.link ?? "";
+
+	if (listening.status === "loading") {
+		return (
+			<span>
+				Listening to <LoadingTitle label="Loading top artist" />
+			</span>
+		);
+	}
+	if (listening.status === "ready" && listening.data) {
+		const { url, name } = listening.data;
+		return (
+			<span>
+				Listening to <TitleLink href={url} title={name} />
+			</span>
+		);
+	}
+	// Not enough listening history, or the request failed.
+	return (
+		<span>
+			Listening to <TitleLink href={spotifyLink} title="good music" />
+		</span>
+	);
+};
+
 export const CurrentlyCard: React.FC = () => {
 	return (
 		<StyledCurrently>
@@ -68,9 +97,7 @@ export const CurrentlyCard: React.FC = () => {
 			</StyledCurrentlyRow>
 			<StyledCurrentlyRow>
 				<MusicNotes size={18} aria-hidden />
-				<span>
-					On repeat <strong>{CURRENTLY.onRepeat}</strong>
-				</span>
+				<Listening />
 			</StyledCurrentlyRow>
 		</StyledCurrently>
 	);

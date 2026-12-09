@@ -1,35 +1,34 @@
 /**
- * Cloudflare Worker: returns the first book on Emily's Goodreads
- * "currently reading" list as JSON, for the "Currently" card on the site.
+ * Cloudflare Worker that serves the live data in the site's "Currently" card.
  *
- * Response: { book: { title, author, url, coverUrl } | null }
- *   - book is null when Emily isn't reading anything.
- *   - Any failure (Goodreads down, page layout changed) returns HTTP 502,
- *     and the site falls back to its static value.
+ *   GET /goodreads  first book on Emily's currently-reading shelf
+ *   GET /spotify    Emily's top artist over the last ~4 weeks
  *
- * The shelf page (/review/list/...) requires sign-in, so this reads the
- * "Currently Reading" box on the public profile page instead.
+ * Each route caches its result per Worker instance (the Cache API isn't
+ * available on workers.dev) and tells browsers to cache it too. Any failure
+ * returns HTTP 502, and the site falls back to its static values.
  */
 
-const PROFILE_URL = "https://www.goodreads.com/user/show/159340810-emily-lewis";
-const GOODREADS_ORIGIN = "https://www.goodreads.com";
-const CACHE_SECONDS = 60 * 60;
+import { fetchCurrentlyReading } from "./goodreads";
+import { fetchTopArtist, type SpotifyEnv } from "./spotify";
 
-export type Book = {
-	title: string;
-	author: string;
-	url: string;
-	coverUrl: string | null;
+type Env = SpotifyEnv;
+
+type Route = {
+	/** Seconds to reuse a result before fetching again. */
+	cacheSeconds: number;
+	load: (env: Env) => Promise<unknown>;
+	cached?: { body: unknown; expires: number };
 };
 
-type Result = { book: Book | null };
-
-// Kept per Worker instance so Goodreads is fetched at most once an hour per
-// instance, even on workers.dev where the Cache API isn't available.
-let cached: { result: Result; expires: number } | null = null;
+const routes: Record<string, Route> = {
+	"/goodreads": { cacheSeconds: 60 * 60, load: () => fetchCurrentlyReading() },
+	// Short-term top artists change slowly, so an hour is plenty.
+	"/spotify": { cacheSeconds: 60 * 60, load: fetchTopArtist },
+};
 
 export default {
-	async fetch(request: Request): Promise<Response> {
+	async fetch(request: Request, env: Env): Promise<Response> {
 		if (request.method === "OPTIONS") {
 			return new Response(null, { headers: corsHeaders() });
 		}
@@ -37,124 +36,26 @@ export default {
 			return json({ error: "Method not allowed" }, 405);
 		}
 
-		if (cached && cached.expires > Date.now()) {
-			return json(cached.result, 200, CACHE_SECONDS);
+		const path = new URL(request.url).pathname;
+		const route = routes[path];
+		if (!route) {
+			return json({ error: "Not found" }, 404);
+		}
+
+		if (route.cached && route.cached.expires > Date.now()) {
+			return json(route.cached.body, 200, route.cacheSeconds);
 		}
 
 		try {
-			const result = await fetchCurrentlyReading();
-			cached = { result, expires: Date.now() + CACHE_SECONDS * 1000 };
-			return json(result, 200, CACHE_SECONDS);
+			const body = await route.load(env);
+			route.cached = { body, expires: Date.now() + route.cacheSeconds * 1000 };
+			return json(body, 200, route.cacheSeconds);
 		} catch (error) {
-			console.error("Could not read Goodreads profile:", error);
-			return json({ error: "Could not read Goodreads" }, 502);
+			console.error(`${path} failed:`, error);
+			return json({ error: "Upstream request failed" }, 502);
 		}
 	},
 };
-
-async function fetchCurrentlyReading(): Promise<Result> {
-	const response = await fetch(PROFILE_URL, {
-		headers: {
-			// Goodreads serves a stripped-down page to unknown clients.
-			"User-Agent":
-				"Mozilla/5.0 (compatible; personal-website-currently-reading/1.0)",
-			Accept: "text/html",
-		},
-	});
-	if (!response.ok) {
-		throw new Error(`Goodreads responded ${response.status}`);
-	}
-
-	// Filled in by the HTMLRewriter handlers below.
-	const found = {
-		description: null as string | null,
-		title: null as string | null,
-		href: null as string | null,
-		coverUrl: null as string | null,
-		author: "",
-	};
-	let inFirstBook = false;
-	let firstBookDone = false;
-	let authorDone = false;
-
-	// HTMLRewriter is Cloudflare's built-in streaming HTML parser.
-	await new HTMLRewriter()
-		.on('meta[name="description"]', {
-			element(el) {
-				found.description ??= el.getAttribute("content");
-			},
-		})
-		// Each book in the box is a ".Updates" block; take only the first.
-		.on("#currentlyReadingReviews .Updates", {
-			element(el) {
-				if (firstBookDone) return;
-				inFirstBook = true;
-				el.onEndTag(() => {
-					inFirstBook = false;
-					firstBookDone = true;
-				});
-			},
-		})
-		// The cover link's title attribute is the plain title, without the
-		// series suffix ("(Hoid's Travails, #2)") that .bookTitle has.
-		.on("#currentlyReadingReviews .firstcol a[title]", {
-			element(el) {
-				if (!inFirstBook || found.title) return;
-				found.title = el.getAttribute("title");
-				found.href = el.getAttribute("href");
-			},
-		})
-		.on("#currentlyReadingReviews .firstcol img", {
-			element(el) {
-				if (!inFirstBook || found.coverUrl) return;
-				found.coverUrl = el.getAttribute("src");
-			},
-		})
-		.on("#currentlyReadingReviews a.authorName", {
-			element(el) {
-				if (!inFirstBook || authorDone) return;
-				el.onEndTag(() => {
-					authorDone = true;
-				});
-			},
-			text(chunk) {
-				if (inFirstBook && !authorDone) found.author += chunk.text;
-			},
-		})
-		.transform(response)
-		.arrayBuffer();
-
-	if (found.title && found.href) {
-		return {
-			book: {
-				title: decodeEntities(found.title).trim(),
-				author: decodeEntities(found.author).trim(),
-				url: new URL(found.href, GOODREADS_ORIGIN).toString(),
-				coverUrl: found.coverUrl,
-			},
-		};
-	}
-
-	// No book found. The profile description ("... is currently reading X")
-	// tells "not reading anything" apart from "the page layout changed".
-	const summary = found.description;
-	if (summary === null) {
-		throw new Error("Profile page has no description; layout may have changed");
-	}
-	if (summary.includes("currently reading")) {
-		throw new Error("Profile says a book is in progress but none was found");
-	}
-	return { book: null };
-}
-
-function decodeEntities(text: string): string {
-	return text
-		.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-		.replace(/&quot;/g, '"')
-		.replace(/&lt;/g, "<")
-		.replace(/&gt;/g, ">")
-		.replace(/&amp;/g, "&");
-}
 
 function corsHeaders(): HeadersInit {
 	// The data is public, so any site may read it.
