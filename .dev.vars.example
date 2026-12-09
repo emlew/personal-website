@@ -1,0 +1,6 @@
+# Copy to .dev.vars (git-ignored) and fill in. `yarn dev:worker` reads it.
+# In production, set each one with `npx wrangler secret put <NAME>`.
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+# Refresh token with the user-top-read scope.
+SPOTIFY_REFRESH_TOKEN=

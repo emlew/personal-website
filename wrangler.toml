@@ -1,0 +1,5 @@
+# Cloudflare Worker that serves Emily's current Goodreads book.
+# Run locally: yarn dev:worker   Deploy: yarn deploy:worker
+name = "goodreads-currently-reading"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
